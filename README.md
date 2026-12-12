@@ -11,7 +11,8 @@ This folder is a deployment-ready static website for GitHub Pages.
 
 ## Content decisions
 
-- The public record is stated as 8 published peer-reviewed papers, 4 first-author, plus 1 accepted PRA paper; 52 citations and h-index 5 as of 21 August 2026.
+- The public record is stated as 9 published peer-reviewed papers, 4 first-author, plus 2 arXiv preprints (updated 12 December 2026); 64 citations as of 12 December 2026; h-index 5 as of 21 August 2026.
+- Preprints are listed in their own block below the peer-reviewed list and are not counted by the year filters.
 - Two unready manuscripts were removed because the supplied drafts do not yet support final author lists or universality claims.
 - SGPE/SPGPE, dipolar-code and polaron-expertise claims were removed because they are not demonstrated by the supplied publications or code record.
 - The unsubmitted MSCA research programme is not described. The research profile is restricted to themes demonstrated by published work.
