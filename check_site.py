@@ -18,6 +18,7 @@ class SiteParser(HTMLParser):
         self.blank_without_noopener: list[str] = []
         self.images_without_alt: list[str] = []
         self.publication_count = 0
+        self.preprint_count = 0
         self.h1_count = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -27,7 +28,9 @@ class SiteParser(HTMLParser):
             self.ids.append(identifier)
 
         classes = set((attributes.get("class") or "").split())
-        if "publication" in classes:
+        if "publication" in classes and "preprint" in classes:
+            self.preprint_count += 1
+        elif "publication" in classes:
             self.publication_count += 1
         if tag == "h1":
             self.h1_count += 1
@@ -72,6 +75,7 @@ def main() -> None:
         "images_without_alt": parser.images_without_alt,
         "css_parse_errors": css_errors,
         "publication_count": parser.publication_count,
+        "preprint_count": parser.preprint_count,
         "h1_count": parser.h1_count,
     }
 
@@ -84,7 +88,7 @@ def main() -> None:
         parser.images_without_alt,
         css_errors,
     ]
-    if any(failures) or report["publication_count"] != 9 or report["h1_count"] != 1:
+    if any(failures) or report["publication_count"] != 9 or report["preprint_count"] != 2 or report["h1_count"] != 1:
         raise SystemExit(1)
 
 
